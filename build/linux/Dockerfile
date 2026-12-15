@@ -16,11 +16,11 @@ RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-ins
 ARG BUILDARCH
 RUN arch="${BUILDARCH:-$(dpkg --print-architecture)}"; \
     case "$arch" in \
-      amd64) hash=ccfe7ae822d2c2f41f4fe7c956199967a4dac22d0ee0d2b2bfdb440aab3b20c5 ;; \
-      arm64) hash=3f4227ce7b206a513e794f1393adb473a07b46e94d18bd15d1c684bbb7319797 ;; \
+      amd64) hash=625e6b3f7170876645a980a9c5813c1bba8b3182ba2d06f002b8dcbb599b9f1f ;; \
+      arm64) hash=f9d17b1a3568a74cf5ff519f43de64dd6b90460fb0fc875324b3df8aba991428 ;; \
       *) exit 1 ;; \
     esac; \
-    curl -fsSL "https://go.dev/dl/go1.26.10.linux-$arch.tar.gz" -o /go.tar.gz && \
+    curl -fsSL "https://go.dev/dl/go1.26.12.linux-$arch.tar.gz" -o /go.tar.gz && \
     printf '%s  /go.tar.gz\n' "$hash" | sha256sum -c - && \
     tar -C /usr/local -xzf /go.tar.gz && rm /go.tar.gz
 ENV PATH="/usr/local/go/bin:${PATH}" GOFLAGS="-tags=gtk3" GOARCH="${TARGETARCH}" CC="gcc"

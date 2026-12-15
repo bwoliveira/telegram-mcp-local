@@ -27,9 +27,9 @@ action is pinned to a full commit SHA.
 
 ## Commands and dependencies
 
-- The `golang:1.26.10-bookworm` container follows the inherited `go.mod` and is
+- The `golang:1.26.12-bookworm` container follows `go.mod` and is
   pinned to manifest-list digest
-  `sha256:23ce71337b726608afb1bc00986e630a05034a87a87ea1fc2cd1ae5cf33387eb`.
+  `sha256:3b99e9aac875be108f84977411858dff8155b1ee26f154a4c025139f7b3353ff`.
 - GTK 3 and WebKitGTK 4.1 development libraries are installed in the container,
   without installing dependencies globally on the runners' machine.
 - `GOFLAGS=-tags=gtk3` keeps the same GUI selection as upstream CI.

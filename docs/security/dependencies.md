@@ -1,15 +1,15 @@
 # Dependency security baseline
 
-This project treats the Go toolchain and the desktop runtime as security-sensitive build inputs. The module requires Go `1.26.10`; Linux packaging and CI use the same patched toolchain. Keeping the patch version in the `go` directive makes vulnerable older toolchains fail even when `GOTOOLCHAIN=local` disables automatic toolchain selection.
+This project treats the Go toolchain and the desktop runtime as security-sensitive build inputs. The module requires Go `1.26.12`; Linux packaging and CI use the same patched toolchain. Keeping the patch version in the `go` directive makes vulnerable older toolchains fail even when `GOTOOLCHAIN=local` disables automatic toolchain selection.
 
 ## Current security pins
 
 | Component | Version | Reason |
 | --- | --- | --- |
-| Go toolchain | `go1.26.10` | Includes the standard-library fixes required by the November 2026 Go vulnerability database. |
+| Go toolchain | `go1.26.12` | Includes the `mime/multipart`, `net/http` and `net/http/httputil` fixes for GO-2026-7037, GO-2026-7039, GO-2026-7049, GO-2026-7051 and GO-2026-7052. |
 | Wails | `github.com/wailsapp/wails/v3 v3.1.0` | Current stable Wails v3 release; replaces the pre-stable `v3.0.0-beta.27` runtime. |
-| `x/net` | `golang.org/x/net v0.62.0` | Includes the current networking security fixes. |
-| `x/crypto` | `v0.58.1-0.20261009181718-2f1f834330b2` | First fixed revision named by GO-2026-5932. Stable `v0.58.0` is still reported at module level because its deprecated `openpgp` package remains affected. |
+| `x/net` | `golang.org/x/net v0.64.0` | Includes the `x/net/idna` and `x/net/http2` fixes for GO-2026-7051 and GO-2026-7052. |
+| `x/crypto` | `golang.org/x/crypto v0.60.0` | Minimum required by `x/net v0.64.0`; contains the GO-2026-5932 fix (first fixed revision `v0.58.1-0.20261009181718-2f1f834330b2`). |
 
 The Wails stable migration keeps the existing `github.com/wailsapp/wails/v3` API surface. Native Linux smoke tests exercise the window, tray, close/reopen lifecycle, fake-engine state changes, delayed startup, and hidden startup. Windows and macOS compile checks cover the desktop app and stdio bridge. macOS release packages still use the native cgo/Cocoa implementation; the `purego` build is a compile-only cross-platform check and uses no-op Dock integration fallbacks.
 
@@ -20,7 +20,7 @@ Install the scanner outside the repository, then run it with the pinned toolchai
 ```bash
 GOPATH=/path/to/isolated/gopath go install golang.org/x/vuln/cmd/govulncheck@v1.9.0
 env -u GOPATH \
-  PATH=/path/to/go1.26.10/bin:$PATH \
+  PATH=/path/to/go1.26.12/bin:$PATH \
   GOTOOLCHAIN=local GOFLAGS=-tags=gtk3 \
   /path/to/isolated/gopath/bin/govulncheck -show verbose ./...
 ```
