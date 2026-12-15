@@ -10,8 +10,10 @@ permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  group: telegram-mcp-ci-${{ github.event.pull_request.number || github.run_id }}
+  # Integration tests start child processes inside the job container. Let the
+  # run finish so the tests and the persistent runner can clean them up.
+  cancel-in-progress: false
 
 jobs:
   test:
@@ -20,7 +22,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 75
     container:
-      image: golang:1.26.10-bookworm@sha256:23ce71337b726608afb1bc00986e630a05034a87a87ea1fc2cd1ae5cf33387eb
+      image: golang:1.26.12-bookworm@sha256:3b99e9aac875be108f84977411858dff8155b1ee26f154a4c025139f7b3353ff
     env:
       # Preserve the upstream Wails build selection; do not exclude GUI packages.
       GOFLAGS: -tags=gtk3

@@ -161,7 +161,7 @@ carries NVIDIA's CUDA 12.4 EULA and third-party notices.
 | github.com/danieljoos/wincred v1.2.3 | MIT | Credential Manager |
 | al.essio.dev/pkg/shellescape v1.6.0 | MIT | keyring dependency |
 | github.com/godbus/dbus/v5 v5.2.2 | BSD-2-Clause | Linux Secret Service |
-| golang.org/x/net v0.62.0; x/sys v0.49.0; x/term v0.47.0; x/time v0.15.0 | BSD-3-Clause | networking, files/terminal, rate |
+| golang.org/x/net v0.64.0; x/sys v0.50.0; x/term v0.48.0; x/time v0.15.0 | BSD-3-Clause | networking, files/terminal, rate |
 | modernc.org/sqlite v1.60.1 | BSD-3-Clause | relational database and FTS5 |
 
 The full texts of the secrets and engine notices are consolidated below;
